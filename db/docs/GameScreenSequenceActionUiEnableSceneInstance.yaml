@@ -1,0 +1,10 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# GameScreenSequenceActionUiEnableSceneInstance Documentation
+
+class:
+  description: |
+    Runtime state of
+    [GameScreenSequenceActionUiEnableScene](/classes/gamescreensequenceactionuienablescene)
+    while a sequence plays it.
+
+    If the scene does not resolve, the instance changes nothing and does not fail.

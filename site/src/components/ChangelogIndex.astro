@@ -1,0 +1,197 @@
+---
+import fs from "node:fs";
+import { root } from "astro:config/server";
+import type { ChangelogCounts, ChangelogIndex } from "../types";
+
+// Read the changelog index at build time (server-side only). Lives in
+// site/db-data/changelog/ (outside public/), same as the per-patch JSON.
+const dataUrl = new URL("./db-data/changelog/index.json", root);
+const { patches, preview, pbe = [] } = JSON.parse(fs.readFileSync(dataUrl, "utf8")) as ChangelogIndex;
+
+// One row per page: the PBE preview first, if the db has one, then the live
+// patches newest first.
+interface Row {
+  patch: string;
+  slug: string;
+  builds: number;
+  counts: ChangelogCounts;
+  pbe: boolean;
+}
+const rows: Row[] = [
+  ...(preview ? [{ ...preview, builds: 1, pbe: true }] : []),
+  ...pbe.filter((p) => p.patch !== preview?.patch)
+    .map((p) => ({ ...p, builds: p.builds.length, pbe: true })),
+  ...patches.map((p) => ({ ...p, builds: p.builds.length, pbe: false })),
+];
+
+// A relative bar scale so churny patches stand out at a glance
+const maxTotal = Math.max(
+  1,
+  ...rows.map((p) => p.counts.added + p.counts.changed + p.counts.removed)
+);
+---
+
+<div class="changelog-index" data-pagefind-ignore>
+  <div class="cl-table">
+    <div class="cl-row cl-head" aria-hidden="true">
+      <span class="cl-patch">Patch</span>
+      <span class="cl-num">New</span>
+      <span class="cl-num">Changed</span>
+      <span class="cl-num">Removed</span>
+      <span class="cl-bar-head">Churn</span>
+    </div>
+    {
+      rows.map((p) => {
+        const total = p.counts.added + p.counts.changed + p.counts.removed;
+        const pct = (n: number) => `${(n / maxTotal) * 100}%`;
+        const label =
+          `${p.pbe ? "PBE" : "Patch"} ${p.patch}` +
+          (p.builds > 1 ? `, ${p.builds} builds` : "") +
+          `: ${p.counts.added} new, ${p.counts.changed} changed, ` +
+          `${p.counts.removed} removed`;
+        return (
+          <a class="cl-row" href={`/changelog/${p.slug}/`} aria-label={label}>
+            <span class="cl-patch">
+              {p.patch}
+              {p.pbe && <span class="cl-pbe">PBE</span>}
+              {p.builds > 1 && (
+                <span class="cl-builds">{p.builds} builds</span>
+              )}
+            </span>
+            <span class="cl-num cl-added" aria-hidden="true">{p.counts.added || "-"}</span>
+            <span class="cl-num cl-changed" aria-hidden="true">{p.counts.changed || "-"}</span>
+            <span class="cl-num cl-removed" aria-hidden="true">{p.counts.removed || "-"}</span>
+            <span class="cl-bar" aria-hidden="true" title={`${total} classes changed`}>
+              <span class="seg seg-added" style={`width:${pct(p.counts.added)}`} />
+              <span class="seg seg-changed" style={`width:${pct(p.counts.changed)}`} />
+              <span class="seg seg-removed" style={`width:${pct(p.counts.removed)}`} />
+            </span>
+          </a>
+        );
+      })
+    }
+  </div>
+</div>
+
+<style>
+  .changelog-index {
+    margin-top: 1rem;
+  }
+
+  .cl-table {
+    display: flex;
+    flex-direction: column;
+    border: var(--cl-border);
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  .cl-row {
+    display: grid;
+    grid-template-columns: minmax(6rem, 1.3fr) 4rem 5rem 5rem minmax(6rem, 2fr);
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.85rem;
+    border-bottom: 1px solid var(--sl-color-gray-6, #f3f4f6);
+    text-decoration: none;
+    color: inherit;
+  }
+  a.cl-row {
+    transition: background 0.12s;
+  }
+  a.cl-row:hover {
+    background: var(--sl-color-gray-6, #f9fafb);
+    text-decoration: none;
+  }
+  .cl-row:last-child {
+    border-bottom: none;
+  }
+
+  .cl-head {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sl-color-gray-3, #6b7280);
+    background: var(--sl-color-gray-6, #f9fafb);
+  }
+
+  .cl-patch {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-weight: 600;
+    color: var(--sl-color-white, #1f2937);
+  }
+  .cl-head .cl-patch {
+    font-weight: 600;
+    color: var(--sl-color-gray-3, #6b7280);
+  }
+  .cl-pbe {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    padding: 0.05rem 0.35rem;
+    border-radius: 0.25rem;
+    color: var(--cl-changed-text);
+    background: color-mix(in srgb, var(--cl-changed) 14%, transparent);
+  }
+  .cl-builds {
+    font-size: 0.65rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--sl-color-gray-3, #9ca3af);
+  }
+
+  .cl-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85rem;
+  }
+  .cl-head .cl-num {
+    text-align: right;
+  }
+  .cl-added {
+    color: var(--cl-added-text);
+  }
+  .cl-changed {
+    color: var(--cl-changed-text);
+  }
+  .cl-removed {
+    color: var(--cl-removed-text);
+  }
+
+  .cl-bar {
+    display: flex;
+    height: 0.55rem;
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--sl-color-gray-6, #f3f4f6);
+  }
+  .cl-bar-head {
+    font-size: 0.7rem;
+  }
+  .seg {
+    height: 100%;
+  }
+  .seg-added {
+    background: var(--cl-added);
+  }
+  .seg-changed {
+    background: var(--cl-changed);
+  }
+  .seg-removed {
+    background: var(--cl-removed);
+  }
+
+  @media (max-width: 640px) {
+    .cl-row {
+      grid-template-columns: minmax(5rem, 1fr) 3rem 3rem 3rem;
+    }
+    .cl-bar,
+    .cl-bar-head {
+      display: none;
+    }
+  }
+</style>

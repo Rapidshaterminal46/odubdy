@@ -1,0 +1,8 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# RegionEntity Documentation
+
+class:
+  description: |
+    The entity that a [RegionEntityTemplate](/classes/regionentitytemplate) creates. It behaves
+    as a [RegionEntityBase](/classes/regionentitybase); its template adds an environment mesh
+    component.

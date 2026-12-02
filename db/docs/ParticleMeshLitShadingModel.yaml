@@ -1,0 +1,8 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# ParticleMeshLitShadingModel Documentation
+
+class:
+  description: |
+    The shading model for lit mesh particles. Its lighting update does nothing, and it is not
+    a quad shading model, so it has no effect on the draw. See
+    [IParticleShadingModel](/classes/iparticleshadingmodel).

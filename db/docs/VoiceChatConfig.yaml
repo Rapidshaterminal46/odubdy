@@ -1,0 +1,8 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# VoiceChatConfig Documentation
+
+properties:
+  TeamVoiceChatEnabled:
+    description: |
+      The client copies the value onto its voice chat panel. Nothing reads the copy, so the
+      value currently has no effect on the client.

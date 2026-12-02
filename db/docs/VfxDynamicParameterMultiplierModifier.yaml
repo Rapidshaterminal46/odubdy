@@ -1,0 +1,10 @@
+# VfxDynamicParameterMultiplierModifier Documentation
+
+class:
+  description: |
+    [Modifier](/classes/ivfxdynamicparametermodifier) that multiplies the vector
+    passing through it by `value`, component-wise.
+
+properties:
+  value:
+    description: "The factor. The default is the multiplicative identity, so a modifier left unset passes its input through unchanged."

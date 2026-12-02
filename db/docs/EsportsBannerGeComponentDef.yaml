@@ -1,0 +1,13 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# EsportsBannerGeComponentDef Documentation
+
+class:
+  description: |
+    The definition of an [EsportsBannerGeComponent](/classes/esportsbannergecomponent), in
+    the `banner` field of an
+    [EsportsBannerEntityTemplate](/classes/esportsbannerentitytemplate). The client build
+    that was read does not register this class, so its behaviour is not known.
+
+properties:
+  banner:
+    description: "The banner, an [EsportsBannerData](/classes/esportsbannerdata)."

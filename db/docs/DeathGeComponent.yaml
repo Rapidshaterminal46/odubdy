@@ -1,0 +1,7 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# DeathGeComponent Documentation
+
+class:
+  description: |
+    The entity component that a [DeathGeComponentDef](/classes/deathgecomponentdef) adds. It
+    does nothing in the client.

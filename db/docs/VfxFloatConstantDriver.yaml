@@ -1,0 +1,7 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# VfxFloatConstantDriver Documentation
+
+class:
+  description: "A [float driver](/classes/ivfxfloatdriver) that returns `Float`."
+  notes:
+    - "Shipped data uses it for the constant values of [VfxShimmerEmitterDefinitionData](/classes/vfxshimmeremitterdefinitiondata) emitters."

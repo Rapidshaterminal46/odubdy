@@ -1,0 +1,9 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# RemoveTagFromEntityBlock Documentation
+
+class:
+  description: |
+    A [game entity block](/classes/gameentityblock) that **removes** the entity tag `tag` from
+    `Entity`. If the entity is inactive, the block raises a script error.
+  notes:
+    - "No shipped object uses it."

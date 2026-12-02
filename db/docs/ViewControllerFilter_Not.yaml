@@ -1,0 +1,13 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# ViewControllerFilter_Not Documentation
+
+class:
+  description: |
+    Negating [filter](/classes/viewcontrollerfilteri) - passes when the inner
+    `Filter` does not. The most common wrapper in shipped `gameplay.bin` data,
+    typically excluding a mode:
+    `Not { Mode = "Maps/Shipping/Map30/Modes/CHERRY" }`.
+
+properties:
+  Filter:
+    description: "The [ViewControllerFilterI](/classes/viewcontrollerfilteri) to negate."

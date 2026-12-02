@@ -1,0 +1,11 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# EquippedGearParametricUpdater Documentation
+
+class:
+  description: |
+    A [float updater](/classes/ifloatparametricupdater) that returns the **gear the unit
+    has equipped**, as a whole number. A unit with no gear returns `-1`.
+
+    The owner of the graph must be a unit. Otherwise the value does not change.
+  notes:
+    - "Shipped graphs use it in a `ConditionFloatClipData` with one entry for each gear number."

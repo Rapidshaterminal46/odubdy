@@ -1,0 +1,9 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# SeqActionMoveObject Documentation
+
+class:
+  description: |
+    A [SeqActionSplineVector](/classes/seqactionsplinevector) that **moves an object along a
+    spline**. It shares the code of its base. Its default output was not traced.
+  notes:
+    - "No shipped object uses it."

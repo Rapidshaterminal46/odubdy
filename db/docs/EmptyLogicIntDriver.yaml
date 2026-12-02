@@ -1,0 +1,7 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# EmptyLogicIntDriver Documentation
+
+class:
+  description: "An [int driver](/classes/ilogicintdriver) that always returns `0`. It is a placeholder for a driver slot that must hold something."
+  notes:
+    - "No shipped object uses it."

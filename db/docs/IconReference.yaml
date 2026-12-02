@@ -1,0 +1,13 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# IconReference Documentation
+
+class:
+  description: |
+    A **reference to an icon texture** for game mode interfaces. For example, the mode
+    interface puts the icon of a [ModesScenarioGeComponentDef](/classes/modesscenariogecomponentdef) into an image element.
+  notes:
+    - "Shipped values are interface icons of game modes."
+
+properties:
+  texturePath:
+    description: "Path of the icon texture."

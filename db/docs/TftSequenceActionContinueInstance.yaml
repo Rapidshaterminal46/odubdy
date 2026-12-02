@@ -1,0 +1,10 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# TftSequenceActionContinueInstance Documentation
+
+class:
+  description: |
+    Runtime state of [TftSequenceActionContinue](/classes/tftsequenceactioncontinue) while a
+    sequence plays it.
+
+    The instance sets a continue request on its playback. The sequence player does not act
+    on the request: the interface screen that plays the sequence reads it.

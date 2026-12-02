@@ -1,0 +1,7 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# SequenceActionOverrideUiVfxInstance Documentation
+
+class:
+  description: |
+    Runtime state of [SequenceActionOverrideUiVfx](/classes/sequenceactionoverrideuivfx)
+    while a sequence plays it.

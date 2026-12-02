@@ -1,0 +1,9 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# SequenceActionAttachToObjectInstance Documentation
+
+class:
+  description: |
+    Runtime state of [SequenceActionAttachToObject](/classes/sequenceactionattachtoobject)
+    while a sequence plays it.
+
+    At `End` the instance removes the attachment that it made at the start.

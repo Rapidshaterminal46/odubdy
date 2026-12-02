@@ -1,0 +1,70 @@
+---
+// One "New classes" or "Removed classes" section. Both variants share this
+// component, parameterized by `kind`. Entries are split by domain (see
+// utils/classDomains); each domain then buckets its own into inheritance
+// families (ClassDomainGroup).
+import { groupByDomain } from "../../utils/classDomains";
+import ClassDomainGroup from "./ClassDomainGroup.astro";
+import CirclePlusIcon from "../icons/CirclePlusIcon.astro";
+import TrashIcon from "../icons/TrashIcon.astro";
+import type { ClassChange } from "../../types";
+
+interface Props {
+  kind: "added" | "removed";
+  entries: ClassChange[];
+  headingLevel: number; // 2 on single-build patches, 3 under a build heading
+  anchor: boolean; // this section owns the #sec-<kind> jump target
+}
+
+const { kind, entries, headingLevel, anchor } = Astro.props;
+
+const Htag = `h${headingLevel}`;
+const meta = {
+  added: {
+    title: "New classes",
+    sectionId: "sec-added",
+    titleClass: "change-title-added",
+  },
+  removed: {
+    title: "Removed classes",
+    sectionId: "sec-removed",
+    titleClass: "change-title-removed",
+  },
+}[kind];
+
+const byDomain = groupByDomain(entries);
+---
+
+{
+  entries.length > 0 && (
+    <div class="change-section" id={anchor ? meta.sectionId : undefined}>
+      <Htag class={`change-title ${meta.titleClass}`}>
+        {kind === "added" ? (
+          <CirclePlusIcon size={16} strokeWidth={2.5} />
+        ) : (
+          <TrashIcon size={16} strokeWidth={2.5} />
+        )}
+        {meta.title} <span class="count">{entries.length}</span>
+      </Htag>
+
+      <div class="domain-groups">
+        {byDomain.map((g) => (
+          <ClassDomainGroup
+            kind={kind}
+            domain={g.domain}
+            entries={g.entries}
+            headingLevel={headingLevel + 1}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+<style>
+  .domain-groups {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+</style>

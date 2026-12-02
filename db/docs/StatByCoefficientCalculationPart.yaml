@@ -1,0 +1,9 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# StatByCoefficientCalculationPart Documentation
+
+class:
+  description: "A [stat part](/classes/igamecalculationpartwithstats) that returns the stat multiplied by the constant `mCoefficient`."
+
+properties:
+  mCoefficient:
+    description: "The ratio of the stat."

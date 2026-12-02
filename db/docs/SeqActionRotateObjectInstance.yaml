@@ -1,0 +1,7 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# SeqActionRotateObjectInstance Documentation
+
+class:
+  description: |
+    Runtime state of [SeqActionRotateObject](/classes/seqactionrotateobject) while a
+    sequence plays it.

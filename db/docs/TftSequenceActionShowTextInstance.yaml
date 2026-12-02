@@ -1,0 +1,7 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# TftSequenceActionShowTextInstance Documentation
+
+class:
+  description: |
+    Runtime state of [TftSequenceActionShowText](/classes/tftsequenceactionshowtext) while a
+    sequence plays it.

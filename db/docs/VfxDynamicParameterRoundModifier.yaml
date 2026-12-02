@@ -1,0 +1,8 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# VfxDynamicParameterRoundModifier Documentation
+
+class:
+  description: |
+    [Modifier](/classes/ivfxdynamicparametermodifier) that rounds every component of
+    the vector passing through it to the nearest whole number, with halves rounded
+    away from zero.

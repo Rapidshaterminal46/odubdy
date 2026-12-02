@@ -1,0 +1,96 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# AudioGlobalEventManager Documentation
+
+class:
+  description: |
+    The client's **global audio event manager**: the object that routes game events, such
+    as a champion kill or a pentakill, to announcer lines and music cues.
+
+    The object is the manager. When the client loads a bin that contains one, the object
+    registers itself as the active manager, and it unregisters when it is destroyed. The
+    client updates the active manager once per frame. A client that loads no such object
+    has no manager, and everything described here is off.
+
+    The manager works with three **event tables**. Each table has one slot per game event,
+    and each slot links the audio event for it:
+
+    | Table | Held by | Slot links |
+    |---|---|---|
+    | `AnnouncerVoEvents` | the manager | [AnnouncerVoEvent](/classes/announcervoevent) |
+    | `ChampionMusicEvents` | the active [MusicProfile](/classes/musicprofile) | [ChampionMusicEvent](/classes/championmusicevent) |
+    | `ThemeMusicEvents` | the active [MusicProfile](/classes/musicprofile) | [ThemeMusicEvent](/classes/thememusicevent) |
+
+    The music tables are not part of the manager. A game mode supplies them through
+    `GameModeMapData.MusicProfile`, and the manager keeps one active profile at a time.
+    When a profile becomes active, the manager subscribes to the game events for the
+    `ChampionKill`, `ChampionExecuted`, `ChampionShutdown`, `MultiKill` and `PentaKill` slots
+    of all three tables.
+
+    When a subscribed game event arrives, the manager triggers the linked audio event of
+    each table. The audio event passes the trigger to its event type, which picks an event
+    name for the local player. **The client stops there**: no code queues the name or posts
+    it to the audio engine, so no sound plays. An event type of the `Cac` kind picks no
+    name: it runs a global contextual situation from `GlobalContextualActionData`, and its
+    only audible effect is a mix state request.
+    [AudioContextEventType](/classes/audiocontexteventtype) describes both paths.
+  notes:
+    - "No shipped bin contains an object of this class. The behaviour is read from the client and is not tested in game."
+    - "The client has no code that reads [AudioPriorityBehavior](/classes/audioprioritybehavior) or [AudioQueueConfig](/classes/audioqueueconfig) objects, so priorities and queues have no effect."
+    - "How the remaining slots of the event tables are driven is not yet identified."
+
+properties:
+  AnnouncerVoEvents:
+    description: |
+      The announcer event table: one [AnnouncerVoEvent](/classes/announcervoevent) link per
+      game event.
+
+  AnnouncerQueueConfigs:
+    description: |
+      The [AudioQueueConfig](/classes/audioqueueconfig) objects for announcer lines, as an
+      [AudioQueueConfigList](/classes/audioqueueconfiglist). The client does not read them.
+
+  GlobalContextualActionData:
+    description: |
+      Contextual action tables that apply to every unit. Each item is the path hash of a
+      [GlobalContextualActionData](/classes/globalcontextualactiondata) object.
+
+      When the client checks whether a situation is defined for a unit, it searches the
+      unit's own [ContextualActionData](/classes/contextualactiondata) objects first. If
+      none of them defines the situation, it searches each object of this list in order.
+      When a situation fires, the client runs the unit's own objects first and then every
+      object of this list.
+
+      When an audio event type of the `Cac` kind triggers, the client runs the situation
+      keyed by the event's `NameHash` in every object of this list that defines it.
+    notes:
+      - "Without an active manager the list is empty, and only the unit's own tables are searched."
+
+  "0x766af9fc":
+    description: |
+      Units whose death triggers no audio event, per game event. The key is the client's
+      numeric id of a game event. The value is an
+      [AudioGlobalEventTargetCharacterRecords](/classes/audioglobaleventtargetcharacterrecords).
+
+      When a champion kill or a champion execute arrives, the manager looks up the id of the
+      event in this map. If the entry lists the character record of the killed unit, the
+      manager triggers no audio event for it.
+    notes:
+      - "The client reads the map for two event ids only, those of the champion kill and the champion execute."
+
+  MusicProfiles:
+    description: "The music profiles of the manager. Removed from current builds: a game mode names its profile through `GameModeMapData.MusicProfile`."
+
+  ChampionMusicEvents:
+    description: "The champion music event table. Removed from current builds: it is a property of [MusicProfile](/classes/musicprofile)."
+
+  MusicQueueConfigs:
+    description: "The audio queues for music events. Removed from current builds: it is a property of [MusicProfile](/classes/musicprofile)."
+
+  "0x93c1d30":
+    description: "Removed from current builds: it is a property of [MusicProfile](/classes/musicprofile)."
+
+  "0xb01bdea6":
+    description: "Removed from current builds: it is a property of [MusicProfile](/classes/musicprofile)."
+
+  "0x4249f0a2":
+    description: "Removed from current builds: it is a property of [MusicProfile](/classes/musicprofile)."

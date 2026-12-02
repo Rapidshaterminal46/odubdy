@@ -1,0 +1,22 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# VfxShimmerPrimitiveMeshBeam Documentation
+
+class:
+  description: |
+    A mesh stretched along a beam. For each particle, the client places `Mesh` between the
+    beam's source and target, and scales the mesh along its local Z by the beam length divided
+    by the mesh's Z extent.
+
+    The source is the system's position and the target is the effect's target position, each
+    moved by the offsets in `Beam`; see
+    [VfxShimmerMeshBeamDefinitionData](/classes/vfxshimmermeshbeamdefinitiondata). The
+    particle's position does not place either end. The mesh beam has no facing mode.
+  notes:
+    - "No shipped data uses this class."
+
+properties:
+  Beam:
+    description: "The two endpoint offsets. See [VfxShimmerMeshBeamDefinitionData](/classes/vfxshimmermeshbeamdefinitiondata)."
+
+  Mesh:
+    description: "The mesh to stretch. See [VfxMeshDefinitionData](/classes/vfxmeshdefinitiondata)."

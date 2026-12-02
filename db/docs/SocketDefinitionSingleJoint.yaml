@@ -1,0 +1,58 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# SocketDefinitionSingleJoint Documentation
+
+class:
+  description: |
+    A [socket](/classes/socketdefinitionbase) attached to one joint. The socket moves,
+    turns and scales with the joint as it animates. `PositionOffset` and `RotationOffset`
+    set where the socket is relative to the joint.
+
+    The six freeze flags stop the animation from changing one axis of the socket. A frozen
+    axis takes its value from the bind pose instead of the current pose.
+  notes:
+    - "If `ParentJoint` does not match a joint of the skeleton, the lookup fails as if the name did not exist. The engine does not try the next socket."
+    - "The scale of the socket is the animated scale of the joint."
+
+properties:
+  ParentJoint:
+    description: |
+      The joint the socket is attached to, as the hash of its name (FNV-1a 32 of the
+      lowercased name, the same hash as for bin names).
+
+  PositionOffset:
+    description: |
+      Offset of the socket from the joint, in world units, along the model's X, Y and Z axes
+      in the bind pose. In the bind pose, the socket is at the joint's position plus this
+      offset. When the joint animates, the offset turns and scales with the joint.
+
+  RotationOffset:
+    description: |
+      Rotation of the socket relative to the joint, as Euler angles in degrees about X, Y
+      and Z. It is applied in the joint's own axes, before the joint's rotation. The
+      rotation about X is applied first, then Z, then Y.
+
+  FreezePositionX:
+    description: "Freezes the X coordinate of the socket's position. The X coordinate is the one the socket has in the bind pose, so animation cannot move the socket along X."
+
+  FreezePositionY:
+    description: "Freezes the Y coordinate of the socket's position. Works the same as `FreezePositionX` for Y."
+
+  FreezePositionZ:
+    description: "Freezes the Z coordinate of the socket's position. Works the same as `FreezePositionX` for Z."
+
+  FreezeRotationX:
+    description: |
+      Freezes the X angle of the socket's rotation. The rotation is converted to Euler angles,
+      the X angle is replaced with the X angle of the socket in the bind pose, and the result
+      is converted back.
+    notes:
+      - "The conversion loses the X angle when the Z angle is near 90 degrees up or down. A socket with a frozen rotation axis can flip there."
+
+  FreezeRotationY:
+    description: "Freezes the Y angle of the socket's rotation. Works the same as `FreezeRotationX` for Y."
+
+  FreezeRotationZ:
+    description: "Freezes the Z angle of the socket's rotation. Works the same as `FreezeRotationX` for Z."
+
+  IsWorldSpaceOffset:
+    description: "Removed from current builds. When set, `PositionOffset` was added to the joint's position without turning with the joint."

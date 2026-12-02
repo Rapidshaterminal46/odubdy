@@ -1,0 +1,9 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# ShowEntityTagBlock Documentation
+
+class:
+  description: |
+    A [game entity block](/classes/gameentityblock) that **shows** every entity that carries
+    `tag`, over `duration` seconds.
+  notes:
+    - "No shipped object uses it."

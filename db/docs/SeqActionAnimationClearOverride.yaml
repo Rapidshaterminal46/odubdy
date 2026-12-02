@@ -1,0 +1,18 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# SeqActionAnimationClearOverride Documentation
+
+class:
+  description: |
+    A [sequence action](/classes/isequenceaction) that **clears an animation override on an
+    object**, the counterpart of
+    [SeqActionAnimationSetOverride](/classes/seqactionanimationsetoverride). Its code was not
+    traced.
+  notes:
+    - "No shipped object uses it."
+
+properties:
+  Object:
+    description: "The object whose override is cleared."
+
+  "0x83ac0981":
+    description: "Unknown string. Purpose not yet identified."

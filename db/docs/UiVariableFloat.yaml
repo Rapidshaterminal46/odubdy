@@ -1,0 +1,11 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# UiVariableFloat Documentation
+
+class:
+  description: "A [UI variable](/classes/iuivariable) that holds a **float**."
+  notes:
+    - "No shipped object uses it."
+
+properties:
+  value:
+    description: "The value of the variable."

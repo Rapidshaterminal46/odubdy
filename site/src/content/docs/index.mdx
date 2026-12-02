@@ -1,0 +1,114 @@
+---
+title: LoL Meta Wiki
+description: Explore League of Legends meta classes, read community guides, and contribute your knowledge.
+template: splash
+hero:
+  # The Hero override (components/starlight/Hero.astro) renders this as one
+  # centred column and drops the supporting graphic; `.accent` carries the
+  # brand gradient shared with the header wordmark.
+  title: LoL <span class="accent">Meta Wiki</span>
+  tagline: Interactive documentation for 4000+ meta classes and properties. Built by the community, for developers and modders who want to understand League's internal data structures.
+  actions:
+    - text: Browse Classes
+      link: /classes/
+      variant: primary
+    - text: Get Started
+      link: /guides/
+      variant: secondary
+    - text: Contribute
+      link: /guides/writing-guides/
+      variant: minimal
+---
+
+import { Card, CardGrid } from "@astrojs/starlight/components";
+import TopicCards from "../../components/TopicCards.astro";
+
+## Powerful Features
+
+{/* No `stagger`: the offset column reads as misalignment rather than rhythm. */}
+<CardGrid>
+  <Card title="Learn About Classes" icon="magnifier">
+    Explore 4000+ meta classes with inheritance graphs and property details.
+  </Card>
+  <Card title="Inheritance Trees" icon="random">
+    Interactive visualizations of class hierarchies and property listings.
+  </Card>
+  <Card title="Community-Driven" icon="pen">
+    Improve class/property docs or write a new guide - all changes happen via GitHub PRs.
+  </Card>
+  <Card title="Markdown Support" icon="document">
+    Rich documentation with full Markdown formatting and code examples.
+  </Card>
+</CardGrid>
+
+## Looking something up?
+
+If you already know the name, `Ctrl` `K` searches every class and property on the
+site. Otherwise, start here:
+
+<TopicCards
+  topics={[
+    {
+      title: "Class Reference",
+      href: "/classes/",
+      description:
+        "Every meta class, with its properties, types, defaults, and where it sits in the inheritance tree.",
+      icon: "treeStructure",
+    },
+    {
+      title: "Patch Changelog",
+      href: "/changelog/",
+      description:
+        "What each patch added, removed, or changed in the meta schema, back to 13.16.",
+      icon: "clock",
+    },
+  ]}
+/>
+
+## Building tools?
+
+The same data the site is built from is served as a public, read-only JSON API -
+no key, no auth, permissive CORS.
+
+<TopicCards
+  topics={[
+    {
+      title: "Public API",
+      href: "/api/",
+      description:
+        "Base URL, the endpoint map, caching rules, and an OpenAPI 3.1 description to point a viewer at.",
+      icon: "code",
+    },
+    {
+      title: "Names and Hashes",
+      href: "/api/names-and-hashes/",
+      description:
+        "How the dataset is keyed, and how to look a class up by name or by FNV-1a hash.",
+      icon: "hash",
+    },
+  ]}
+/>
+
+## Want to help document it?
+
+Most classes still have no description. Anything you know is worth writing down -
+changes go through GitHub PRs, and you don't need the repo checked out.
+
+<TopicCards
+  topics={[
+    {
+      title: "Writing Guides",
+      href: "/guides/writing-guides/",
+      description:
+        "Every class page has an “Add documentation” button - it opens the right file on GitHub, prefilled.",
+      icon: "pencil",
+    },
+    {
+      title: "Contributing Guide",
+      href: "https://github.com/LeagueToolkit/lol-meta-wiki/blob/main/CONTRIBUTING.md",
+      description:
+        "Documentation standards, the YAML format in db/docs/, and how to run the site locally.",
+      icon: "gitPr",
+    },
+  ]}
+/>

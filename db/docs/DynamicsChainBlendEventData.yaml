@@ -1,0 +1,29 @@
+# DynamicsChainBlendEventData Documentation
+
+class:
+  description: |
+    An [animation event](/classes/baseeventdata) that **turns a dynamics chain of the skin
+    on or off** while it is active. A dynamics chain is a
+    [DynamicsChainRigPoseModifierData](/classes/dynamicschainrigposemodifierdata) in the
+    skin's pose modifiers: a chain of joints that the client simulates.
+
+    While the event is active, the chain is in the opposite of its `DefaultOn` state. The
+    weight of the chain blends each joint between its animated pose and its simulated
+    pose, so turning the chain off gives the plain animation.
+
+    Without that modifier on the skin, the event does nothing.
+  notes:
+    - "No shipped graph uses this event kind."
+    - "The event has no name to match. It changes every dynamics chain modifier of the unit."
+    - "The simulation does not step while its weight is `0`. When the weight comes back, the joints start from the state they had when it stopped."
+
+properties:
+  BlendFromDefaultDuration:
+    description: |
+      The time of the change away from the default state when the event starts, in
+      seconds. The change is linear. `0` changes at once.
+
+  BlendToDefaultDuration:
+    description: |
+      The time of the change back to the default state when the event ends, in seconds.
+      `0` changes at once.

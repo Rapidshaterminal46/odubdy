@@ -1,0 +1,11 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# VfxDynamicParameterAddModifier Documentation
+
+class:
+  description: |
+    [Modifier](/classes/ivfxdynamicparametermodifier) that adds `value` component-wise
+    to the vector passing through it.
+
+properties:
+  value:
+    description: "The addend. The default is the additive identity, so a modifier left unset passes its input through unchanged."

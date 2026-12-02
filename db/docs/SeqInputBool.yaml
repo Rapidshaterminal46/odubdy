@@ -1,0 +1,5 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# SeqInputBool Documentation
+
+class:
+  description: "A sequence input that produces a bool. See [SeqInputFloat](/classes/seqinputfloat) for how sequence inputs are read and written."

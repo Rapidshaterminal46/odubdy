@@ -1,0 +1,8 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# ShopGeComponent Documentation
+
+class:
+  description: |
+    The entity component that builds the shop object of a
+    [ShopGeComponentDef](/classes/shopgecomponentdef) when the entity activates. It owns the
+    object as described on [NeutralCampGeComponent](/classes/neutralcampgecomponent).

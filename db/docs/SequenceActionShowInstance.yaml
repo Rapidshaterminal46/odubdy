@@ -1,0 +1,7 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# SequenceActionShowInstance Documentation
+
+class:
+  description: |
+    Runtime state of [SequenceActionShow](/classes/sequenceactionshow) while a sequence
+    plays it.

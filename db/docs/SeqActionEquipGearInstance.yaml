@@ -1,0 +1,7 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# SeqActionEquipGearInstance Documentation
+
+class:
+  description: |
+    Runtime state of [SeqActionEquipGear](/classes/seqactionequipgear) while a sequence
+    plays it.

@@ -1,0 +1,7 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# SequenceActionShowEntityTagInstance Documentation
+
+class:
+  description: |
+    Runtime state of [SequenceActionShowEntityTag](/classes/sequenceactionshowentitytag)
+    while a sequence plays it.

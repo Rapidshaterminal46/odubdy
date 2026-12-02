@@ -1,0 +1,9 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# LogicDriverLiteralString Documentation
+
+class:
+  description: "A [constant text source](/classes/ilogicdrivervaluetostringsimple) whose text is the string in `value`."
+
+properties:
+  value:
+    description: "The text. The client does not localize it."

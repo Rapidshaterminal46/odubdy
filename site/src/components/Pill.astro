@@ -1,0 +1,82 @@
+---
+// Pill.astro - small rounded status/label chip
+//
+// Usage:
+//   <Pill variant="success" title="Added in patch 15.17">
+//     <CirclePlusIcon slot="icon" size={12} strokeWidth={2.5} />
+//     15.17
+//   </Pill>
+
+interface Props {
+  variant?: "neutral" | "accent" | "success" | "warning" | "danger";
+  title?: string;
+}
+
+const { variant = "neutral", title } = Astro.props;
+---
+
+<span class:list={["pill", `pill-${variant}`]} title={title}>
+  <slot name="icon" />
+  <span class="pill-label"><slot /></span>
+</span>
+
+<style>
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.4rem;
+    border: 1px solid transparent;
+    font-size: 0.75rem;
+    font-weight: 500;
+    /* Whole CSS pixels only (1 + 4 + 12 + 4 + 1 = 22px): a fractional inset
+       snaps unevenly at 100% zoom and reads as off-centre content */
+    line-height: 1;
+    white-space: nowrap;
+    /* Holds the 22px even when the trim below shrinks an icon-less pill */
+    min-height: calc(1em + 0.5rem + 2px);
+  }
+
+  /* Centres the glyphs rather than their line box, which reserves descent space
+     digits never use and so rides ~1px above the icon */
+  .pill-label {
+    text-box: trim-both cap alphabetic;
+  }
+
+  /* Slotted icons come from the parent component, so scope with :global */
+  .pill :global(svg) {
+    flex-shrink: 0;
+    opacity: 0.8;
+  }
+
+  .pill-neutral {
+    color: var(--sl-color-gray-3, #6b7280);
+    background: var(--sl-color-gray-6, #f9fafb);
+    border-color: var(--sl-color-gray-5, #e5e7eb);
+  }
+
+  .pill-accent {
+    color: var(--sl-color-accent-high, #3730a3);
+    background: color-mix(in srgb, var(--sl-color-accent, #4f46e5) 12%, transparent);
+    border-color: color-mix(in srgb, var(--sl-color-accent, #4f46e5) 35%, transparent);
+  }
+
+  .pill-success {
+    color: var(--sl-color-green-high, #15803d);
+    background: color-mix(in srgb, var(--sl-color-green, #22c55e) 12%, transparent);
+    border-color: color-mix(in srgb, var(--sl-color-green, #22c55e) 35%, transparent);
+  }
+
+  .pill-warning {
+    color: var(--sl-color-orange-high, #c2410c);
+    background: color-mix(in srgb, var(--sl-color-orange, #f97316) 12%, transparent);
+    border-color: color-mix(in srgb, var(--sl-color-orange, #f97316) 35%, transparent);
+  }
+
+  .pill-danger {
+    color: var(--sl-color-red-high, #b91c1c);
+    background: color-mix(in srgb, var(--sl-color-red, #ef4444) 12%, transparent);
+    border-color: color-mix(in srgb, var(--sl-color-red, #ef4444) 35%, transparent);
+  }
+</style>

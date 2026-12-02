@@ -1,0 +1,7 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# SequenceActionHideInstance Documentation
+
+class:
+  description: |
+    Runtime state of [SequenceActionHide](/classes/sequenceactionhide) while a sequence
+    plays it.

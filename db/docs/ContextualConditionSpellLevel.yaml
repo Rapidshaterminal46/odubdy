@@ -1,0 +1,15 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+# ContextualConditionSpellLevel Documentation
+
+class:
+  description: |
+    A spell condition on the level of the tested spell.
+    [IContextualConditionSpell](/classes/icontextualconditionspell) describes which spell is
+    tested. The condition passes if the level compares to `mSpellLevel` with `mCompareOp`.
+
+properties:
+  mSpellLevel:
+    description: "The spell level to compare with."
+
+  mCompareOp:
+    description: "The comparison, with the spell's level on the left. The values are in the `CompareOp` table on [IContextualCondition](/classes/icontextualcondition)."

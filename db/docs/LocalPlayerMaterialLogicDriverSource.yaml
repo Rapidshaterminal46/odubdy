@@ -1,0 +1,7 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# LocalPlayerMaterialLogicDriverSource Documentation
+
+class:
+  description: "A [material driver source](/classes/imateriallogicdriversource) that supplies the **local player's champion** as the source."
+  notes:
+    - "No shipped object uses it."

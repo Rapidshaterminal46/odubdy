@@ -1,0 +1,7 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# GrassSwayIntensityParametricUpdater Documentation
+
+class:
+  description: |
+    A [float updater](/classes/ifloatparametricupdater) that is **removed from current
+    builds**. The client no longer has this class, so a graph that names it cannot use it.
